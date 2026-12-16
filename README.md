@@ -41,11 +41,11 @@ curl -X POST http://localhost:5555/ask -H 'Content-Type: application/json' -d '{
 ## Локальная модель без платного ключа
 
 Для Docker Desktop на Windows или macOS подойдёт [llama.cpp](https://github.com/ggml-org/llama.cpp)
-с [Qwen2.5 1.5B Instruct Q4_K_M](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/blob/main/qwen2.5-1.5b-instruct-q4_k_m.gguf).
+с [Qwen3 4B Instruct 2507 Q4_K_M](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/blob/main/Qwen3-4B-Instruct-2507-Q4_K_M.gguf).
 Скачайте файл GGUF, запустите сервер из каталога с моделью и оставьте его работать.
 
 ```bash
-llama-server -m qwen2.5-1.5b-instruct-q4_k_m.gguf --alias qwen --port 8080 --api-key local -c 2048 -np 1
+llama-server -m Qwen3-4B-Instruct-2507-Q4_K_M.gguf --alias qwen --port 8080 --api-key local -c 4096 -np 1 --temp 0
 ```
 
 Скопируйте `.env.example` в `.env` и выполните команды сборки и запуска выше.

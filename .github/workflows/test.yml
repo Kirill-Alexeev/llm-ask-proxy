@@ -21,11 +21,11 @@ jobs:
           docker run --rm -v "$PWD/test_app.py:/app/test_app.py:ro" llm-ask-proxy python -B -m unittest -v
       - name: Start Qwen with llama.cpp
         run: |
-          curl --retry 3 -fsSL -o model.gguf https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf
-          echo '6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e  model.gguf' | sha256sum -c -
+          curl --retry 3 -fsSL -o model.gguf https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/a06e946bb6b655725eafa393f4a9745d460374c9/Qwen3-4B-Instruct-2507-Q4_K_M.gguf
+          echo '3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597  model.gguf' | sha256sum -c -
           docker run --name llm -d -v "$PWD/model.gguf:/model.gguf:ro" \
             ghcr.io/ggml-org/llama.cpp:server -m /model.gguf --alias qwen \
-            --host 0.0.0.0 --port 8080 -c 2048 -np 1 --api-key local
+            --host 0.0.0.0 --port 8080 -c 4096 -np 1 --temp 0 --api-key local
           ip=$(docker inspect -f '{{.NetworkSettings.Networks.bridge.IPAddress}}' llm)
           curl --retry 30 --retry-delay 2 --retry-all-errors -fsS "http://$ip:8080/health"
           printf 'BASE_URL=http://%s:8080/v1\nMODEL=qwen\nAPI_KEY=local\n' "$ip" > .env
